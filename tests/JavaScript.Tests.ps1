@@ -885,11 +885,14 @@ Describe 'Get-SGJavaScriptFacts: parsing and limits' {
         (Get-SGJavaScriptFacts -Text ('var a=1;' * 300)).Extra.Minified | Should -BeFalse
     }
 
+    # Whether 20,000 levels still fit the parser's stack differs from run to run, so both
+    # outcomes are valid. Every text ends in a call to f: if the parser gets through, that call
+    # must be found.
     It 'survives 20,000 levels of nesting: <Name>' -ForEach @(
-        @{ Name = 'parentheses'; Text = (('(' * 20000) + '1' + (')' * 20000)) }
-        @{ Name = 'arrays'; Text = ('x = ' + ('[' * 20000) + (']' * 20000)) }
+        @{ Name = 'parentheses'; Text = ('x = ' + ('(' * 20000) + '1' + (')' * 20000) + '; f(x);') }
+        @{ Name = 'arrays'; Text = ('x = ' + ('[' * 20000) + (']' * 20000) + '; f(x);') }
         @{ Name = 'calls'; Text = (('f(' * 20000) + '1' + (')' * 20000)) }
-        @{ Name = 'blocks'; Text = (('{' * 20000) + ('}' * 20000)) }
+        @{ Name = 'blocks'; Text = (('{' * 20000) + ('}' * 20000) + ' f(x);') }
         @{ Name = 'additions'; Text = ('x = 1' + (' + 1' * 20000) + '; f(x);') }
         @{ Name = 'members'; Text = ('x = a' + ('.b' * 20000) + '; f(x);') }
         @{ Name = 'logical operators'; Text = ('x = a' + (' && g()' * 20000) + '; f(x);') }
