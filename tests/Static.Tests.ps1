@@ -55,7 +55,7 @@ Describe 'Hostile input ends in a finding, not in a hang' {
     It 'reports deeply nested JSON' {
         $json = ('[' * 5000) + (']' * 5000)
         $scan = Invoke-SGTestScan -Files @{ 'plugins/x/.claude-plugin/plugin.json' = '{"name":"x","version":"0.0.1"}'; 'plugins/x/hooks/hooks.json' = $json }
-        @($scan.Findings | Where-Object { $_.RuleId -eq 'SG001' -and $_.Path -eq 'plugins/x/hooks/hooks.json' }).Count | Should -Be 1
+        @($scan.Findings | Where-Object { $_.RuleId -eq 'SG005' -and $_.Path -eq 'plugins/x/hooks/hooks.json' }).Count | Should -Be 1
     }
 
     It 'refuses a YAML header with aliases instead of expanding it' {

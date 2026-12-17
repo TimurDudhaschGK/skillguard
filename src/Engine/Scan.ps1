@@ -37,7 +37,10 @@ function Invoke-SGPromptFile {
     $markdown = $null
     if (Get-Command -Name Get-SGMarkdown -ErrorAction SilentlyContinue) {
         try { $markdown = Get-SGMarkdown -Text $body }
-        catch { New-SGFinding -Context $Context -Scope $scope -Rule 'SG001' -Line 1 -Construct $File.Path -Note "The Markdown could not be read: $(Format-SGConstruct -Text $_.Exception.Message -MaxLength 120)" }
+        catch {
+            $rule = if (Test-SGNestingLimit -Message $_.Exception.Message) { 'SG005' } else { 'SG001' }
+            New-SGFinding -Context $Context -Scope $scope -Rule $rule -Line 1 -Construct $File.Path -Note "The Markdown could not be read: $(Format-SGConstruct -Text $_.Exception.Message -MaxLength 120)"
+        }
     }
 
     # commands that run when the skill or command is invoked

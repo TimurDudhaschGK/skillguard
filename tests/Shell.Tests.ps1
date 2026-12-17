@@ -896,10 +896,13 @@ Describe 'Shell front end: hostile input' {
         $facts.ParseErrors[0].Message | Should -Match 'nested deeper'
     }
 
-    It 'reports deep nesting of a script as SG001' {
+    It 'reports deep nesting of a script as SG005, not as a syntax error' {
         $text = ('echo $(' * 60) + 'date' + (')' * 60)
         $scan = Invoke-SGTestScan -Files @{ 'plugins/case/scripts/deep.sh' = "$text`n" }
-        @($scan.Findings | Where-Object { $_.RuleId -eq 'SG001' -and $_.Path -eq 'plugins/case/scripts/deep.sh' }).Count | Should -Be 1
+        $hit = @($scan.Findings | Where-Object { $_.RuleId -eq 'SG005' -and $_.Path -eq 'plugins/case/scripts/deep.sh' })
+        $hit.Count | Should -Be 1
+        $hit[0].Severity | Should -Be 'high'
+        @($scan.Findings | Where-Object { $_.RuleId -eq 'SG001' -and $_.Path -eq 'plugins/case/scripts/deep.sh' }).Count | Should -Be 0
     }
 
     It 'reads nesting up to the limit without an error' {

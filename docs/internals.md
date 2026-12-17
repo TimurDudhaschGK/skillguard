@@ -13,6 +13,13 @@ The reasons behind the design are in [design.md](design.md).
   from a scanned file unless the pattern cannot backtrack (anchored, no nested quantifier).
 - **Text from scanned files is hostile.** Never write it to the console, a report or an
   annotation without the escaping functions of the output layer.
+- **A limit is never silent.** An analyser that stops at its nesting limit says so in a
+  message that `Test-SGNestingLimit` recognises ("nested too deeply", "nested deeper than N
+  levels"); the engine reports that as SG005, any other stop as SG001. The JSON, YAML and shell
+  readers have a fixed limit. The JavaScript parser has none: it stops when its 4 MiB stack
+  runs low, and how many levels fit differs between runtimes and from run to run. A file with
+  several thousand levels can therefore be analysed in one run and reported as SG005 in the
+  next; tests use depths far on either side.
 - PowerShell 7.4 or later. No `Set-StrictMode`. No new dependency without discussion.
 - Functions are named `Verb-SG<Noun>`; the module exports every `*-SG*` function so tests can
   call them. Comments say why, in plain English.

@@ -291,9 +291,10 @@ modules.
   size and depth limits. JSON: our own reader with positions.
 - Limits against hostile input: a file size cap (2 MiB), nesting caps in the JSON, YAML and
   shell readers, a timeout on every regular expression, and time limits in the Python,
-  JavaScript and Markdown analysers. A file that hits a limit is reported (SG001), not
-  skipped silently. The PowerShell and shell parsers have no time limit of their own; their
-  cost grows with the file size, which the cap bounds.
+  JavaScript and Markdown analysers. A file that hits a limit is reported, not skipped
+  silently: the nesting limit as SG005, every other limit as SG001. The PowerShell and shell
+  parsers have no time limit of their own; their cost grows with the file size, which the cap
+  bounds.
 
 ## 5. Severity and blocking
 
@@ -326,10 +327,11 @@ first; the same id covers the shell, Python and JavaScript forms listed.
 
 | Id, name | Severity | Matches | Triggers | Does not trigger |
 |---|---|---|---|---|
-| SG001 parse-failure | high | A script or config in a plugin that the parser rejects or that hits a size, depth or time limit. The rules ran on what could be read | `function f { Get-Date` (no closing brace) | a file that parses |
+| SG001 parse-failure | high | A script or config in a plugin that the parser rejects or that hits a size or time limit. The rules ran on what could be read | `function f { Get-Date` (no closing brace) | a file that parses |
 | SG002 not-analysed | medium | An executable file in a language without an analyser: `.ts`, `.bat`, `.cmd`, `.rb`, `.pl`, an unknown shebang, or `.py` when Python is missing locally | `scripts/run.rb` | `scripts/run.ps1` |
 | SG003 duplicate-json-key | high | The same key twice in one object of a JSON config; reviewer and runtime may read different values | `{"command":"a","command":"b"}` | `{"command":"a","timeout":5}` |
 | SG004 target-outside-plugin | medium | A runtime config or `plugin.json` names a file that is missing, or whose path leaves the plugin | `"hooks": "../shared/hooks.json"` | `"hooks": "./hooks/hooks.json"` |
+| SG005 nesting-limit | high | A script, config, header or Markdown text nested deeper than its analyser follows; what lies deeper was not checked. It stays until it is fixed or named in the suppression file | `echo $(echo $(echo ... ))`, 25 levels | `echo "$(basename "$(pwd)")"` |
 | SG010 suppression-expired | as the finding | A suppression past its `expires` date; the finding counts again | `"expires": "2026-01-31"` today | a date in the future |
 | SG011 suppression-unused | low | A suppression that matches no finding | entry for a deleted file | entry that matches |
 | SG012 suppression-broad | low | A suppression without `fingerprint` | `{"rule":"SG350","path":"x.ps1","reason":"..."}` | entry with a fingerprint |
@@ -500,7 +502,7 @@ macOS are not covered by CI; the tests were developed on Windows.
    run, imported or sourced: `using module`, a `.psd1` with `ScriptsToProcess`, a Python file
    beside a planted `json.py`, YAML with tags, a config string with `$(...)`. The test asserts
    the marker does not exist. Resource tests: deep nesting, a very large file, a regular
-   expression trap; each must end within the limit with SG001.
+   expression trap; each must end within the limit with SG001, deep nesting with SG005.
 5. **Engine tests.** Fingerprints stay the same when lines move and change when the construct
    changes. Suppressions: match, expiry, unused, broad, changed in this pull request. Blocking
    only in touched plugins. Config validation.

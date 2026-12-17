@@ -853,9 +853,10 @@ Describe 'Components declared in plugin.json' {
 Describe 'Configuration files that cannot be read' {
     It 'reports a configuration nested deeper than the limit' {
         $scan = Invoke-DemoScan -Plugin @{ 'hooks/hooks.json' = ('[' * 150) + (']' * 150) }
-        $hit = @(Get-Hit $scan 'SG001')
+        $hit = @(Get-Hit $scan 'SG005')
         $hit.Count | Should -Be 1
         $hit[0].Note | Should -Match 'nested deeper'
+        @(Get-Hit $scan 'SG001').Count | Should -Be 0
     }
 
     It 'reports a configuration larger than 1 MiB' {

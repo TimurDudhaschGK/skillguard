@@ -1352,13 +1352,17 @@ function Invoke-SGPromptBlobRule {
 function Complete-SGPromptRun {
     <#
     .SYNOPSIS
-    Reports what the prompt rules could not finish (SG001), so a limit is never silent.
+    Reports what the prompt rules could not finish (SG001, or SG005 for the nesting limit), so
+    a limit is never silent.
     #>
     [CmdletBinding()]
     param([Parameter(Mandatory)] [hashtable] $Context, [Parameter(Mandatory)] [hashtable] $Scope, $State, [string] $MarkdownError = '', [int] $Line = 1)
 
     $notes = @()
-    if ($MarkdownError) { $notes += Format-SGConstruct -Text $MarkdownError -MaxLength 300 }
+    if ($MarkdownError -and (Test-SGNestingLimit -Message $MarkdownError)) {
+        New-SGFinding -Context $Context -Scope $Scope -Rule 'SG005' -Line $Line -Construct 'prompt content' -Note (Format-SGConstruct -Text $MarkdownError -MaxLength 300)
+    }
+    elseif ($MarkdownError) { $notes += Format-SGConstruct -Text $MarkdownError -MaxLength 300 }
     if ($null -ne $State) {
         if ($State.Expired) { $notes += "The phrase rules stopped after $script:SGPhraseBudgetSeconds seconds; part of the text was not checked against them." }
         if ($State.Timeouts -gt 0) { $notes += "$($State.Timeouts) pattern(s) hit the time limit on this text and were skipped." }

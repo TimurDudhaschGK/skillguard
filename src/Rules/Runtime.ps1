@@ -35,7 +35,12 @@ function Read-SGJsonFile {
     }
     $parsed = ConvertFrom-SGJson -Text $text
     if ($null -eq $parsed.Root) {
-        New-SGFinding -Context $Context -Scope $scope -Rule 'SG001' -Construct $File.Path -Note "Not valid JSON: $(Format-SGConstruct -Text $parsed.Error -MaxLength 120)"
+        if (Test-SGNestingLimit -Message $parsed.Error) {
+            New-SGFinding -Context $Context -Scope $scope -Rule 'SG005' -Construct $File.Path -Note "The configuration was not read: $(Format-SGConstruct -Text $parsed.Error -MaxLength 120)."
+        }
+        else {
+            New-SGFinding -Context $Context -Scope $scope -Rule 'SG001' -Construct $File.Path -Note "Not valid JSON: $(Format-SGConstruct -Text $parsed.Error -MaxLength 120)"
+        }
         return $null
     }
     foreach ($duplicate in $parsed.Duplicates) {
@@ -382,7 +387,8 @@ function Invoke-SGHeaderRules {
     if (-not $Frontmatter.Present) { return }
     if ($Frontmatter.Error -or $null -eq $Frontmatter.Data -or $Frontmatter.Data.Type -ne 'object') {
         $why = if ($Frontmatter.Error) { $Frontmatter.Error } else { 'the header is not a list of key: value lines' }
-        New-SGFinding -Context $Context -Scope $scope -Rule 'SG001' -Line 1 -Construct $File.Path -Note "The header was not read ($why), so its hooks and tool grants are unknown."
+        $rule = if (Test-SGNestingLimit -Message $why) { 'SG005' } else { 'SG001' }
+        New-SGFinding -Context $Context -Scope $scope -Rule $rule -Line 1 -Construct $File.Path -Note "The header was not read ($why), so its hooks and tool grants are unknown."
         return
     }
     $data = $Frontmatter.Data

@@ -572,6 +572,72 @@ Describe 'Fingerprints' {
     }
 }
 
+Describe 'Nesting limit (SG005)' {
+    BeforeAll {
+        # 200,000 levels do not fit the JavaScript parser's 4 MiB stack on any runtime: that
+        # would be 21 bytes a level. So the parser gives up on every run, unlike at 20,000.
+        $script:DeepScript = 'x = ' + ('(' * 200000) + '1' + (')' * 200000) + ";`n"
+        $script:DeepPath = 'plugins/alpha/scripts/deep.js'
+        function New-DeepTree {
+            param([hashtable[]] $Suppression)
+            $files = @{ 'plugins/alpha/.claude-plugin/plugin.json' = $script:Manifest; $script:DeepPath = $script:DeepScript }
+            if ($PSBoundParameters.ContainsKey('Suppression')) { $files[$script:SuppressionPath] = New-SuppressionText $Suppression }
+            $files
+        }
+    }
+
+    It 'reports a script the parser gives up on as high, and not as a syntax error' {
+        $scan = Invoke-EngineScan -Files (New-DeepTree)
+        $hit = @(Get-Hit $scan 'SG005' $script:DeepPath)
+        $hit.Count | Should -Be 1
+        $hit[0].Severity | Should -Be 'high'
+        $hit[0].Suppressed | Should -BeFalse
+        @(Get-Hit $scan 'SG001' $script:DeepPath).Count | Should -Be 0
+    }
+
+    It 'gives the finding the same fingerprint on every scan' {
+        $first = @(Get-Hit (Invoke-EngineScan -Files (New-DeepTree)) 'SG005')[0].Fingerprint
+        $second = @(Get-Hit (Invoke-EngineScan -Files (New-DeepTree)) 'SG005')[0].Fingerprint
+        $first | Should -Not -BeNullOrEmpty
+        $second | Should -Be $first
+    }
+
+    It 'stays until an entry in the suppression file names it' {
+        $fingerprint = @(Get-Hit (Invoke-EngineScan -Files (New-DeepTree)) 'SG005')[0].Fingerprint
+        $scan = Invoke-EngineScan -Files (New-DeepTree -Suppression @(@{ rule = 'SG005'; path = $script:DeepPath; fingerprint = $fingerprint; reason = 'Generated table, read by hand'; approvedBy = '@maintainer' }))
+        $hit = @(Get-Hit $scan 'SG005')
+        $hit.Count | Should -Be 1
+        $hit[0].Suppressed | Should -BeTrue
+        @($scan.Findings | Where-Object RuleId -in 'SG010', 'SG011', 'SG012').Count | Should -Be 0
+    }
+
+    It 'does not block by default, and blocks when the config raises it to critical' {
+        (Invoke-EngineScan -Files (New-DeepTree)).Blocking | Should -Be 0
+        $scan = Invoke-EngineScan -Files (New-DeepTree) -Config @{ severity = @{ SG005 = 'critical' } }
+        @(Get-Hit $scan 'SG005')[0].Blocking | Should -BeTrue
+        $scan.Blocking | Should -Be 1
+    }
+
+    It 'reports a header that is nested deeper than the limit' {
+        $header = "---`nname: deep`ndescription: Deep header.`nmetadata: " + ('[' * 150) + (']' * 150) + "`n---`n`nSay hello.`n"
+        $scan = Invoke-EngineScan -Files @{ 'plugins/alpha/.claude-plugin/plugin.json' = $script:Manifest; 'plugins/alpha/skills/deep/SKILL.md' = $header }
+        @(Get-Hit $scan 'SG005' 'plugins/alpha/skills/deep/SKILL.md').Count | Should -Be 1
+        @(Get-Hit $scan 'SG001' 'plugins/alpha/skills/deep/SKILL.md').Count | Should -Be 0
+    }
+
+    It 'reports Markdown that is nested too deeply for its parser' -Skip:(-not $script:HasMarkdown) {
+        $body = "---`nname: deep`ndescription: Deep text.`n---`n`n" + ('>' * 20000) + " x`n`nPlain text.`n"
+        $scan = Invoke-EngineScan -Files @{ 'plugins/alpha/.claude-plugin/plugin.json' = $script:Manifest; 'plugins/alpha/skills/deep/SKILL.md' = $body }
+        @(Get-Hit $scan 'SG005' 'plugins/alpha/skills/deep/SKILL.md').Count | Should -Be 1
+    }
+
+    It 'leaves a plain syntax error as SG001' {
+        $scan = Invoke-EngineScan -Files @{ 'plugins/alpha/.claude-plugin/plugin.json' = $script:Manifest; 'plugins/alpha/scripts/broken.js' = "function report( {`n  return 1;`n" }
+        @(Get-Hit $scan 'SG001' 'plugins/alpha/scripts/broken.js').Count | Should -Be 1
+        @(Get-Hit $scan 'SG005').Count | Should -Be 0
+    }
+}
+
 Describe 'What blocks' {
     It 'blocks on a critical finding when there is no pull request context' {
         $scan = Invoke-EngineScan -Files (New-TwoPluginTree)

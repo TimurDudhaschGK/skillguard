@@ -122,6 +122,8 @@ try {
         if (-not $PSBoundParameters.ContainsKey('ChangedFile')) {
             if ($Ref) {
                 $names = & git -C $repository -c core.quotepath=off diff --name-only -z --no-renames $mergeBase $Ref 2>$null
+                # An empty list after a failure would mean "nothing changed", and nothing would block.
+                if ($LASTEXITCODE -ne 0) { throw "git diff between '$BaseRef' and '$Ref' failed (exit code $LASTEXITCODE); the changed files are unknown." }
                 $ChangedFile = @(($names -join "`n") -split "`0" | Where-Object { $_ })
             }
             else { $ChangedFile = @((Get-SGChangedFile -Repository $repository -BaseRef $BaseRef).Paths) }

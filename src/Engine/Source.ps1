@@ -100,8 +100,12 @@ function Get-SGChangedFile {
 
     $base = (& git -C $Repository merge-base $BaseRef HEAD 2>$null)
     if ($LASTEXITCODE -ne 0 -or -not $base) { throw "No merge base between '$BaseRef' and HEAD." }
+    # A list that is empty because git failed would look like "nothing changed", and then no
+    # finding would block. Each call is checked, so a failure stops the scan instead.
     $output = & git -C $Repository -c core.quotepath=off diff --name-only -z --no-renames $base 2>$null
+    if ($LASTEXITCODE -ne 0) { throw "git diff against '$BaseRef' failed (exit code $LASTEXITCODE); the changed files are unknown." }
     $untracked = & git -C $Repository -c core.quotepath=off ls-files -z --others --exclude-standard 2>$null
+    if ($LASTEXITCODE -ne 0) { throw "git ls-files failed (exit code $LASTEXITCODE); the changed files are unknown." }
     [pscustomobject]@{
         MergeBase = [string]$base
         Paths     = @((($output -join "`n") + "`0" + ($untracked -join "`n")) -split "`0" | Where-Object { $_ } | Sort-Object -Unique)

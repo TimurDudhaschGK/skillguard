@@ -74,6 +74,17 @@ function Test-SGMatch {
     catch [System.Text.RegularExpressions.RegexMatchTimeoutException] { $false }
 }
 
+function Test-SGNestingLimit {
+    <#
+    .SYNOPSIS
+    True when a message of one of the analysers says that it stopped at its nesting limit.
+    Such a stop is reported as SG005, not as a syntax error (SG001).
+    #>
+    [CmdletBinding()]
+    param([AllowNull()] [AllowEmptyString()] [string] $Message)
+    Test-SGMatch -Text $Message -Pattern 'nested too deeply|nested deeper than \d+ levels|too deeply nested'
+}
+
 function Format-SGConstruct {
     <#
     .SYNOPSIS

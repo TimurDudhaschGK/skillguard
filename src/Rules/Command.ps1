@@ -135,13 +135,24 @@ function Invoke-SGScriptAnalysis {
     }
     catch {
         if ($_.Exception.Message -match 'Python 3 is required') { throw }
-        if ($whole) { New-SGFinding -Context $Context -Scope $Scope -Rule 'SG001' -Line 1 -Construct $Scope.File.Path -Note "The analyser stopped: $(Format-SGConstruct -Text $_.Exception.Message -MaxLength 160)" }
+        if ($whole) {
+            $rule = if (Test-SGNestingLimit -Message $_.Exception.Message) { 'SG005' } else { 'SG001' }
+            New-SGFinding -Context $Context -Scope $Scope -Rule $rule -Line 1 -Construct $Scope.File.Path -Note "The analyser stopped: $(Format-SGConstruct -Text $_.Exception.Message -MaxLength 160)"
+        }
         return $null
     }
     if ($null -eq $facts) { return $null }
     if ($whole -and $facts.ParseErrors.Count) {
-        $first = $facts.ParseErrors[0]
-        New-SGFinding -Context $Context -Scope $Scope -Rule 'SG001' -Line ([Math]::Max(1, [int]$first.Line)) -Construct (Format-SGConstruct -Text $first.Message -MaxLength 160) -Note "$($facts.ParseErrors.Count) syntax error(s)."
+        # A stop at the nesting limit is a finding of its own (SG005); the rest are syntax errors.
+        $deep = @($facts.ParseErrors | Where-Object { Test-SGNestingLimit -Message $_.Message })
+        $other = @($facts.ParseErrors | Where-Object { -not (Test-SGNestingLimit -Message $_.Message) })
+        if ($deep.Count) {
+            New-SGFinding -Context $Context -Scope $Scope -Rule 'SG005' -Line ([Math]::Max(1, [int]$deep[0].Line)) -Construct (Format-SGConstruct -Text $deep[0].Message -MaxLength 160) -Note "The $Language analyser stopped at its nesting limit; what lies deeper was not checked."
+        }
+        if ($other.Count) {
+            $first = $other[0]
+            New-SGFinding -Context $Context -Scope $Scope -Rule 'SG001' -Line ([Math]::Max(1, [int]$first.Line)) -Construct (Format-SGConstruct -Text $first.Message -MaxLength 160) -Note "$($other.Count) syntax error(s)."
+        }
     }
     Invoke-SGFactRules $Context $Scope $facts
 

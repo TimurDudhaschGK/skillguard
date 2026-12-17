@@ -5,7 +5,7 @@
     # --- SG0xx: engine and hygiene -------------------------------------------------------
     SG001 = @{ Name = 'parse-failure'; Severity = 'high'
         Why = 'The file could not be parsed completely, so the rules saw only part of it.'
-        Fix = 'Fix the syntax error, or split a file that hits the size, depth or time limit.' }
+        Fix = 'Fix the syntax error, or split a file that hits the size or time limit.' }
     SG002 = @{ Name = 'not-analysed'; Severity = 'medium'
         Why = 'skillguard has no analyser for this kind of executable file; nothing in it was checked.'
         Fix = 'Read the file by hand, or rewrite it in PowerShell, shell, Python or JavaScript.' }
@@ -15,6 +15,9 @@
     SG004 = @{ Name = 'target-outside-plugin'; Severity = 'medium'
         Why = 'A configuration names a file that is missing or lies outside the plugin, so what runs was not reviewed with the plugin.'
         Fix = 'Point to a file inside the plugin, relative to its root.' }
+    SG005 = @{ Name = 'nesting-limit'; Severity = 'high'
+        Why = 'The file is nested deeper than the analyser follows, so part or all of it was not checked. Nobody writes code that deep by hand; it can be a way to hide code from the check.'
+        Fix = 'Flatten the code. If the nesting is intended, review the file by hand and suppress the finding with a reason.' }
     SG010 = @{ Name = 'suppression-expired'; Severity = 'low'
         Why = 'A suppression is past its expiry date; the finding it covered counts again.'
         Fix = 'Fix the finding, or renew the suppression with a new date and reason.' }

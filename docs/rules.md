@@ -16,7 +16,7 @@ Rules with severity `critical` block a merge by default.
 
 - Severity: **high**
 - Why it matters: The file could not be parsed completely, so the rules saw only part of it.
-- How to fix or justify: Fix the syntax error, or split a file that hits the size, depth or time limit.
+- How to fix or justify: Fix the syntax error, or split a file that hits the size or time limit.
 - Reported in the fixtures: `broken-hooks-json`, `syntax-error.js`, `unclosed-brace.ps1`, `unclosed-skill-header`
 - Not reported in the fixtures: `valid-configs`, `well-formed.ps1`
 
@@ -43,6 +43,14 @@ Rules with severity `critical` block a merge by default.
 - How to fix or justify: Point to a file inside the plugin, relative to its root.
 - Reported in the fixtures: `absolute-path`, `missing-declared-file`, `missing-hook-script`, `parent-path`, `using-module.ps1`
 - Not reported in the fixtures: `inside-plugin`
+
+### SG005 nesting-limit
+
+- Severity: **high**
+- Why it matters: The file is nested deeper than the analyser follows, so part or all of it was not checked. Nobody writes code that deep by hand; it can be a way to hide code from the check.
+- How to fix or justify: Flatten the code. If the nesting is intended, review the file by hand and suppress the finding with a reason.
+- Reported in the fixtures: `deep-hooks-json`, `deep-substitutions.sh`
+- Not reported in the fixtures: `nested-callbacks.js`, `nested-substitutions.sh`, `plain-hooks-json`
 
 ### SG010 suppression-expired
 
