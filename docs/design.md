@@ -481,7 +481,8 @@ unless a prompt file of the same plugin links to them; then they count as prompt
 
 ## 7. Test plan
 
-Pester, pinned like in pwshguard. CI runs it on Ubuntu, Windows and macOS.
+Pester, pinned like in pwshguard. CI runs it on Ubuntu, where the action runs. Windows and
+macOS are not covered by CI; the tests were developed on Windows.
 
 1. **Every rule has fixtures.** At least one positive and one negative fixture per rule id. A
    meta test walks the rule registry and fails when a rule has no positive fixture, no

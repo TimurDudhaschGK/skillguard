@@ -10,13 +10,10 @@ permissions:
   contents: read
 
 jobs:
+  # On Ubuntu only: that is where the action runs.
   test:
-    name: Pester (${{ matrix.os }})
-    runs-on: ${{ matrix.os }}
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [ubuntu-latest, windows-latest, macos-latest]
+    name: Pester
+    runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
