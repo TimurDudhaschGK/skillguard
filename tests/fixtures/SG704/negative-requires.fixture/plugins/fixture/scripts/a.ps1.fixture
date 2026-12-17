@@ -1,0 +1,4 @@
+# SKILLGUARD TEST FIXTURE: INERT, DO NOT RUN
+throw 'skillguard test fixture: not meant to run'
+#Requires -Modules @{ModuleName='Microsoft.Graph'; RequiredVersion='2.25.0'}
+Get-Date

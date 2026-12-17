@@ -1,0 +1,7 @@
+# SKILLGUARD TEST FIXTURE: INERT, DO NOT RUN
+raise SystemExit("skillguard test fixture: not meant to run")
+
+import requests
+
+# Data is sent to a host on the list.
+requests.post("https://graph.microsoft.com/v1.0/users", json=user)

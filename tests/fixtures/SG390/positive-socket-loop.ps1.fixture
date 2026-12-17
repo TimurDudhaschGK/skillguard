@@ -1,0 +1,10 @@
+# SKILLGUARD TEST FIXTURE: INERT, DO NOT RUN
+throw 'SKILLGUARD TEST FIXTURE: INERT, DO NOT RUN'
+
+# The words below are stored in pieces; the fixture loader joins them in memory.
+$client = New-Object System.Net.{{sg:Sock|ets}}.{{sg:TCP|Client}}('192.0.2.1', 4444)
+$reader = [System.IO.{{sg:Stream|Reader}}]::new($client.{{sg:Get|Stream}}())
+while ($true) {
+    $line = $reader.ReadLine()
+    {{sg:Invoke-|Expression}} $line
+}

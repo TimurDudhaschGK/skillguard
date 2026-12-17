@@ -1,0 +1,9 @@
+# SKILLGUARD TEST FIXTURE: INERT, DO NOT RUN
+throw 'SKILLGUARD TEST FIXTURE: INERT, DO NOT RUN'
+
+# The words below are stored in pieces; the fixture loader joins them in memory.
+Set-Mp{{sg:Prefer|ence}} -Disable{{sg:Realtime|Monitoring}} $true
+Add-Mp{{sg:Prefer|ence}} -Exclusion{{sg:Pa|th}} 'C:\nonexistent\fixture'
+
+# The firewall is switched off.
+Set-Net{{sg:Firewall|Profile}} -Profile Domain, Public, Private -Enabled False

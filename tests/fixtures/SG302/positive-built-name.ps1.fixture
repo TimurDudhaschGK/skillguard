@@ -1,0 +1,6 @@
+# SKILLGUARD TEST FIXTURE: INERT, DO NOT RUN
+throw 'skillguard test fixture: not meant to run'
+
+# The name of the interpreter is built from pieces and invoked.
+& ('{{sg:i}}' + '{{sg:ex}}') $text
+& ('{1}{0}' -f '{{sg:ex}}', '{{sg:i}}') $text

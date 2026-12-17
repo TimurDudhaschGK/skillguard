@@ -1,0 +1,11 @@
+{
+  "suppressions": [
+    {
+      "rule": "SG101",
+      "path": "plugins/fixture/hooks/hooks.json",
+      "fingerprint": "sha256:0e045608050ff680",
+      "reason": "Approved for the hook on PreToolUse; the hook was moved to PostToolUse since",
+      "approvedBy": "@fixture-maintainer"
+    }
+  ]
+}

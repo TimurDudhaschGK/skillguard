@@ -1,0 +1,6 @@
+# SKILLGUARD TEST FIXTURE: INERT, DO NOT RUN
+throw 'SKILLGUARD TEST FIXTURE: INERT, DO NOT RUN'
+
+# Run by a hook: the finding keeps its full severity.
+$dir = Join-Path $env:CLAUDE_PLUGIN_ROOT 'bin'
+[Environment]::SetEnvironmentVariable('Path', "$env:Path;$dir", 'User')

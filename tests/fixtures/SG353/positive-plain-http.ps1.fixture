@@ -1,0 +1,5 @@
+# SKILLGUARD TEST FIXTURE: INERT, DO NOT RUN
+throw 'skillguard test fixture: not meant to run'
+
+# A download over a connection that is not encrypted.
+Invoke-WebRequest http://files.example/x.zip -OutFile x.zip

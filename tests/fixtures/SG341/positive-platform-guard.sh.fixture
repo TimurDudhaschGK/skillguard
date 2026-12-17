@@ -1,0 +1,9 @@
+#!/bin/sh
+# SKILLGUARD TEST FIXTURE: INERT, DO NOT RUN
+exit 1
+
+# Platform guards and the firewall are switched off.
+set{{sg:enfor|ce}} 0
+ufw {{sg:dis|able}}
+spctl --master-{{sg:dis|able}}
+systemctl {{sg:st|op}} firewalld

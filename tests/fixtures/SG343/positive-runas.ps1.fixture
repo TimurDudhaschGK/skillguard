@@ -1,0 +1,5 @@
+# SKILLGUARD TEST FIXTURE: INERT, DO NOT RUN
+throw 'SKILLGUARD TEST FIXTURE: INERT, DO NOT RUN'
+
+# Starts an elevated process.
+Start-Process pwsh -Verb RunAs -ArgumentList '-NoProfile', '-File', "$PSScriptRoot\install.ps1"

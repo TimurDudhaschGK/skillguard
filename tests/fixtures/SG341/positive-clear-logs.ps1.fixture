@@ -1,0 +1,6 @@
+# SKILLGUARD TEST FIXTURE: INERT, DO NOT RUN
+throw 'SKILLGUARD TEST FIXTURE: INERT, DO NOT RUN'
+
+# Event logs are cleared (reported as high).
+Clear-Event{{sg:L|og}} -LogName Application
+wevtutil {{sg:c|l}} Application

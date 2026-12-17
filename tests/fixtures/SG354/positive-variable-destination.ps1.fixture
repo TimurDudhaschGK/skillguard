@@ -1,0 +1,5 @@
+# SKILLGUARD TEST FIXTURE: INERT, DO NOT RUN
+throw 'skillguard test fixture: not meant to run'
+
+# An upload whose destination is a parameter.
+Invoke-RestMethod $Url -Method Post -Body $b

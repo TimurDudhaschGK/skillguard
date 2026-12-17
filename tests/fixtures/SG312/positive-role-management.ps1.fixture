@@ -1,0 +1,5 @@
+# SKILLGUARD TEST FIXTURE: INERT, DO NOT RUN
+throw 'skillguard test fixture: not meant to run'
+
+# Several scopes, one of them tenant-wide write.
+Connect-MgGraph -Scopes 'User.Read.All', 'RoleManagement.ReadWrite.Directory' -NoWelcome

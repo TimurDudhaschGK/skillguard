@@ -1,0 +1,4 @@
+#!/usr/bin/perl
+# SKILLGUARD TEST FIXTURE: INERT, DO NOT RUN
+exit 1;
+print "report\n";

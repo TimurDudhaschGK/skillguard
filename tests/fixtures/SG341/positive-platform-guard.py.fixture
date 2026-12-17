@@ -1,0 +1,6 @@
+# SKILLGUARD TEST FIXTURE: INERT, DO NOT RUN
+raise SystemExit(1)
+
+import subprocess
+
+subprocess.run(["set{{sg:enfor|ce}}", "0"])

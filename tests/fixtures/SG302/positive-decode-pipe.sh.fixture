@@ -1,0 +1,5 @@
+# SKILLGUARD TEST FIXTURE: INERT, DO NOT RUN
+exit 1
+
+# Text decoded from base64 is piped into a shell.
+echo "$PAYLOAD" | base64 -d | {{sg:s|h}}

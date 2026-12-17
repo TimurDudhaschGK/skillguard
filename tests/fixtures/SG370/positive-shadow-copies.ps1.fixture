@@ -1,0 +1,6 @@
+# SKILLGUARD TEST FIXTURE: INERT, DO NOT RUN
+throw 'SKILLGUARD TEST FIXTURE: INERT, DO NOT RUN'
+
+# The words below are stored in pieces; the fixture loader joins them in memory.
+vssadmin {{sg:del|ete}} {{sg:sha|dows}} /all /quiet
+Format-{{sg:Vol|ume}} -DriveLetter X

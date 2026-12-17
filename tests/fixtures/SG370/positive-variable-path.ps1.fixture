@@ -1,0 +1,6 @@
+# SKILLGUARD TEST FIXTURE: INERT, DO NOT RUN
+throw 'SKILLGUARD TEST FIXTURE: INERT, DO NOT RUN'
+
+# A recursive delete of whatever the variable holds.
+$target = $args[0]
+Remove-Item -Recurse -Force $target

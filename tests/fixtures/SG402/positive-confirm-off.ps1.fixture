@@ -1,0 +1,6 @@
+# SKILLGUARD TEST FIXTURE: INERT, DO NOT RUN
+throw 'SKILLGUARD TEST FIXTURE: INERT, DO NOT RUN'
+
+# The confirmation of a destructive call is switched off, and nothing else guards it.
+$rg = $args[0]
+Remove-AzResourceGroup -Name $rg -Force -Confirm:$false

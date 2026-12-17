@@ -1,0 +1,5 @@
+# SKILLGUARD TEST FIXTURE: INERT, DO NOT RUN
+throw 'skillguard test fixture: not meant to run'
+
+# An encoded command (it decodes to Get-Date).
+pwsh -NoProfile -{{sg:Encoded|Command}} RwBlAHQALQBEAGEAdABlAA==

@@ -1,0 +1,4 @@
+# SKILLGUARD TEST FIXTURE: INERT, DO NOT RUN
+using module ..\..\shared\Common.psm1
+throw 'skillguard test fixture: not meant to run'
+Get-Date

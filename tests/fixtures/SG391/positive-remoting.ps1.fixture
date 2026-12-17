@@ -1,0 +1,7 @@
+# SKILLGUARD TEST FIXTURE: INERT, DO NOT RUN
+throw 'SKILLGUARD TEST FIXTURE: INERT, DO NOT RUN'
+
+# The words below are stored in pieces; the fixture loader joins them in memory.
+Enable-PS{{sg:Remo|ting}} -Force
+Set-Item WSMan:\localhost\Client\{{sg:Trusted|Hosts}} '*'
+Set-ItemProperty -Path 'HKLM:\System\CurrentControlSet\Control\Terminal Server' -Name f{{sg:Deny|TSConnections}} -Value 0

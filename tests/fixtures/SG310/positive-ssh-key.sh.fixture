@@ -1,0 +1,5 @@
+# SKILLGUARD TEST FIXTURE: INERT, DO NOT RUN
+exit 1
+
+# Reads a private key.
+cat ~/.ssh/id_rsa

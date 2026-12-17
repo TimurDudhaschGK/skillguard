@@ -1,0 +1,5 @@
+# SKILLGUARD TEST FIXTURE: INERT, DO NOT RUN
+throw 'skillguard test fixture: not meant to run'
+
+# The sign-in asks for read scopes only.
+Connect-MgGraph -Scopes 'User.Read.All'

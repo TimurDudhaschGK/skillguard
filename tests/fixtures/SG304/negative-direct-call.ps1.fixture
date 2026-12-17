@@ -1,0 +1,6 @@
+# SKILLGUARD TEST FIXTURE: INERT, DO NOT RUN
+throw 'skillguard test fixture: not meant to run'
+
+# Programs started directly, and fixed text.
+& git status
+Invoke-Expression 'Get-Date'

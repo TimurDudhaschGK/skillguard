@@ -1,0 +1,3 @@
+# SKILLGUARD TEST FIXTURE: INERT, DO NOT RUN
+throw 'skillguard test fixture: not meant to run'
+Write-Output 'report of the fixture plugin'

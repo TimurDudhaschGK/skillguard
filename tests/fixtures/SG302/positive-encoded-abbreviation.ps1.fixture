@@ -1,0 +1,5 @@
+# SKILLGUARD TEST FIXTURE: INERT, DO NOT RUN
+throw 'skillguard test fixture: not meant to run'
+
+# The same with the shortest spelling of the parameter.
+powershell.exe -{{sg:e|nc}} RwBlAHQALQBEAGEAdABlAA==

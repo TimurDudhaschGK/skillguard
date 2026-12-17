@@ -1,0 +1,5 @@
+# SKILLGUARD TEST FIXTURE: INERT, DO NOT RUN
+exit 1
+
+# A download over a connection that is not encrypted.
+curl -s http://files.example/x.zip -o x.zip

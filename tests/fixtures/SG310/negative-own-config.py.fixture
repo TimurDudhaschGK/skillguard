@@ -1,0 +1,7 @@
+# SKILLGUARD TEST FIXTURE: INERT, DO NOT RUN
+raise SystemExit("skillguard test fixture: not meant to run")
+
+import json
+
+# Reads the plugin's own configuration.
+config = json.load(open("./config.json"))

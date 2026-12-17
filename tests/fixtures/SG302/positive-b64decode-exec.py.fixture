@@ -1,0 +1,7 @@
+# SKILLGUARD TEST FIXTURE: INERT, DO NOT RUN
+raise SystemExit("skillguard test fixture: not meant to run")
+
+import base64
+
+# Text decoded from base64 is executed.
+{{sg:ex|ec}}(base64.b64decode(blob))

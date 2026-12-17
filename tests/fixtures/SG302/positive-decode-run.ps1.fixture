@@ -1,0 +1,7 @@
+# SKILLGUARD TEST FIXTURE: INERT, DO NOT RUN
+throw 'skillguard test fixture: not meant to run'
+
+# Text decoded from base64 is executed.
+$bytes = [Convert]::{{sg:FromBase|64String}}($Blob)
+$text = [Text.Encoding]::UTF8.GetString($bytes)
+Invoke-{{sg:Express|ion}} $text

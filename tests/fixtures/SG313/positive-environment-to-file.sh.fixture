@@ -1,0 +1,5 @@
+# SKILLGUARD TEST FIXTURE: INERT, DO NOT RUN
+exit 1
+
+# The whole environment is written to a file.
+printenv > /nonexistent/env.txt
