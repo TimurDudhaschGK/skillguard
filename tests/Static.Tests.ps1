@@ -4,6 +4,10 @@
 
 BeforeAll {
     . (Join-Path $PSScriptRoot 'Helpers.ps1')
+    # Inside GitHub Actions the runner writes annotations by default. The findings of these
+    # test scans are not findings about this repository, so that is switched off here.
+    $script:SavedActionsFlag = $env:GITHUB_ACTIONS
+    $env:GITHUB_ACTIONS = $null
     $script:Runner = Join-Path (Split-Path -Parent $PSScriptRoot) 'src/Invoke-SkillGuard.ps1'
 
     function New-CanaryTree {
@@ -106,4 +110,8 @@ Describe 'Reports cannot be steered by scanned text' {
         $report | Should -Not -Match '(?m)^@everyone'
         ([regex]::Matches($report, '<details>')).Count | Should -Be ([regex]::Matches($report, '</details>')).Count
     }
+}
+
+AfterAll {
+    $env:GITHUB_ACTIONS = $script:SavedActionsFlag
 }

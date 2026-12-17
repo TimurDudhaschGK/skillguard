@@ -2,6 +2,10 @@
 
 BeforeAll {
     . (Join-Path $PSScriptRoot 'Helpers.ps1')
+    # Inside GitHub Actions the runner writes annotations by default. The findings of these
+    # test scans are not findings about this repository, so that is switched off here.
+    $script:SavedActionsFlag = $env:GITHUB_ACTIONS
+    $env:GITHUB_ACTIONS = $null
     $script:RepoRoot = Split-Path -Parent $PSScriptRoot
     $script:Runner = Join-Path $script:RepoRoot 'src/Invoke-SkillGuard.ps1'
 
@@ -112,4 +116,8 @@ Describe 'The demo marketplace' {
     It 'keeps the suppressed finding in the result' {
         @($script:Demo.Findings | Where-Object { $_.RuleId -eq 'SG614' -and $_.Suppressed }).Count | Should -Be 1
     }
+}
+
+AfterAll {
+    $env:GITHUB_ACTIONS = $script:SavedActionsFlag
 }

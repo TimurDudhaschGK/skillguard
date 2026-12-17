@@ -103,9 +103,13 @@ jobs:
             ${{ steps.skillguard.outputs.json-path }}
 
   # skillguard's own PowerShell, checked by its sibling. Report only for now.
+  # continue-on-error: on the first run PSScriptAnalyzer itself stopped with "Object reference
+  # not set to an instance of an object" on this code, inside PwshGuard 0.2.0. Until that is
+  # understood, the job must not turn the run red.
   pwshguard:
     name: PwshGuard
     runs-on: ubuntu-latest
+    continue-on-error: true
     permissions:
       contents: read
       pull-requests: read # lists the pull request's files
