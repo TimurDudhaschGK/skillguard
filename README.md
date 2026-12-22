@@ -1,5 +1,8 @@
 # skillguard
 
+> **Replaced by [PlugInspect](https://github.com/TimurDudhaschGK/PlugInspect).** This repository is archived and gets no
+> more changes.
+
 Static security check for Claude plugin marketplaces, in the spirit of
 [zizmor](https://github.com/zizmorcore/zizmor) for GitHub Actions and
 [PwshGuard](https://github.com/glueckkanja/pwshguard) for PowerShell.
